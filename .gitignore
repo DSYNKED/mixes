@@ -1,0 +1,35 @@
+# Deny everything in the root by default
+/*
+
+# Root whitelist
+!/.gitignore
+!/_config.yml
+!/index.md
+!/how-its-made.md
+!/404.md
+
+# Theme template: .html only
+!/_layouts/
+/_layouts/*
+!/_layouts/*.html
+
+# Styles: .css only
+!/assets/
+/assets/*
+!/assets/*.css
+
+# Images: one subfolder per mix (named like its breakdown), image files only, no deeper folders
+!/assets/images/
+/assets/images/*
+!/assets/images/*/
+/assets/images/*/*
+!/assets/images/*/*.jpg
+!/assets/images/*/*.jpeg
+!/assets/images/*/*.png
+!/assets/images/*/*.webp
+!/assets/images/*/*.gif
+
+# Breakdown pages: .md only, no subfolders
+!/breakdowns/
+/breakdowns/*
+!/breakdowns/*.md

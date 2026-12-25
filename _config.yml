@@ -1,0 +1,22 @@
+title: DSYNK Mixes
+description: Mixes by DSYNK, and what each one is really about, track by track.
+url: https://dsynked.github.io
+baseurl: /mixes
+
+profiles:
+  - name: YouTube
+    url: https://youtube.com/@dsynked
+  - name: SoundCloud
+    url: https://soundcloud.com/dsynk
+  - name: Mixcloud
+    url: https://mixcloud.com/dsynk
+  - name: Instagram
+    url: https://instagram.com/dsynked
+  - name: Facebook
+    url: https://facebook.com/dsynked
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
