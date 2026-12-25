@@ -47,9 +47,9 @@ a:hover { text-decoration: underline; }
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: -1px; /* overlap the edge: the height can be a fraction of a pixel, which left a thin unfaded line on phones */
   height: 55%;
-  background: linear-gradient(to bottom, transparent, var(--bg));
+  background: linear-gradient(to bottom, transparent, var(--bg) 97%);
 }
 .avatar {
   position: relative;
@@ -83,6 +83,7 @@ a:hover { text-decoration: underline; }
   border-top: 1px solid var(--rule);
   color: var(--muted);
   font-size: 0.9rem;
+  text-align: center;
 }
 .site-footer p { margin: 0.4rem 0; }
 .site-footer .profiles a { color: var(--muted); }
@@ -117,6 +118,33 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
 ul, ol { padding-left: 1.3rem; }
 li { margin: 0.35rem 0; }
 
+/* Genre line, and the energy shape (one bar per tenth of the mix, left to right) */
+.genre {
+  margin: 0 0 0.3rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.energy {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.energy-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.energy-bars i { width: 4px; border-radius: 1px; background: var(--accent); }
+
 /* Mix list on the home page */
 .mix-list { list-style: none; padding: 0; }
 .mix-list li {
@@ -128,6 +156,10 @@ li { margin: 0.35rem 0; }
   background: var(--surface);
   border-radius: 10px;
 }
+/* The whole card is clickable: the title link stretches over it */
+.mix-list li { position: relative; transition: background 0.15s; }
+.mix-list li:hover { background: #1f1f26; }
+.mix-list a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
 .mix-list .mix-text { flex: 1; min-width: 0; }
 .mix-list img {
   width: 84px;

@@ -5,6 +5,10 @@ subtitle: 38 tracks · about 1 hour 50 minutes · cherry-picked from a playlist 
 description: A track-by-track breakdown of DSYNK's mix Would You Never (Extended).
 mixcloud: DSYNK/would-you-never-extended
 soundcloud: dsynk/would-you-never-extended
+date: 2026-12-20
+genre: Dubstep Mix ~ Melodic Dubstep, Midtempo, Metalstep, Tearout
+energy: 6 5 4 6 7 8 8 9 7 8
+energy_note: it hurts, then it hits
 cover: cover.jpg
 ---
 
@@ -14,7 +18,7 @@ cover: cover.jpg
 
 **Where do these tracks come from?**
 
-They're cherry-picked from a playlist I've been building for more than a decade, and it's always had this same feeling. *Would You Ever?* was cut from the same stone. This mix is that playlist cut down to its sharpest form: these tracks, in this order, so one story comes through.
+They're cherry-picked from a playlist I've been building for more than a decade, and it's always had this same feeling. [*Would You Ever?*](would-you-ever) was cut from the same stone. This mix is that playlist cut down to its sharpest form: these tracks, in this order, so one story comes through.
 
 **Why "Extended"?**
 
@@ -22,7 +26,7 @@ It was originally going to be 45 minutes of just the heaviest, bassiest, most cr
 
 **Where does the title come from?**
 
-It's the successor to an earlier mix, *Would You Ever?*. Notice the question mark is gone.
+It's the successor to an earlier mix, [*Would You Ever?*](would-you-ever). Notice the question mark is gone.
 
 **Is the order deliberate?**
 
@@ -49,7 +53,7 @@ Read the lyrics in order and you could hear a single relationship, told from the
 3. **Numbing it out.** *Stay High* is the blueprint: stay wrecked so you can't feel it. *I Can't* is what's left after ("I can't love you", "I can't feel warmth"). *Matches* names it outright: gasoline playing with matches, surrounded by self-destruction.
 4. **Stuck, and wanting out.** *deep blue sea* ("I'm going under"), *Paralyzed*, *Between Worlds*, *Without A Trace* ("let me fall... without a trace"), *Nightmare* ("let me go or let me live") and, in the end, *Sea Of Glass*.
 
-The title is hiding in track 2. Leah Culver sings "You said you would never leave me", and the mix's name throws it back. Its predecessor, *Would You Ever?*, was a question. *Would You Never* drops the question mark. By now it's less a question than an accusation, and the rest of the set tests the promise from every angle. The mix overview line ("Be kind to your main hoe..") says the same thing with a smirk.
+The title is hiding in track 2. Leah Culver sings "You said you would never leave me", and the mix's name throws it back. Its predecessor, [*Would You Ever?*](would-you-ever), was a question. *Would You Never* drops the question mark. By now it's less a question than an accusation, and the rest of the set tests the promise from every angle. The mix overview line ("Be kind to your main hoe..") says the same thing with a smirk.
 
 It's worth listening for how often a heartfelt line gets undercut. *Forever & Always* puts "you are always in my heart" right next to "fuck that". *ADD* follows a breakup with "if I go M.I.A., don't blame me". *Touching The Stars* shrugs "I don't know, I don't care". The sadness is real, but it doesn't always get the last word, or it pretends not to.
 

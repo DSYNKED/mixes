@@ -8,6 +8,8 @@ Each breakdown is written by an AI, working a bit like an interviewer. It starts
 
 The DJ doesn't sign off on every reading. Some are confirmed, and some are left open on purpose, because how a sound makes you feel should be partly up to you.
 
+Each mix also gets a genre line, based on what its artists are known for, and an energy shape: a row of bars that reads left to right, like the mix does. Taller means heavier. It's an estimate, not a measurement.
+
 ## The labels
 
 Every track is labelled with where its entry comes from:
@@ -41,6 +43,8 @@ its description and the track list in order.
 2. Research every track: lyrics, credits, and anything published about it.
    Summarise lyrics in your own words. Quote only short phrases, never whole
    lines or verses.
+   While you're there, note what each artist is known for, and pick the two to
+   four genres that best describe the whole mix.
 
 3. Read the order. Look at how each track hands over to the next, how each
    section builds into the next, and how the mix opens and closes. Not every
@@ -48,6 +52,9 @@ its description and the track list in order.
    whatever ties this one together.
 
 4. Write it up:
+   - A genre line, and the energy from start to finish as ten numbers from 1
+     (gentle) to 9 (ear-bleeding), so nobody gets a nasty surprise. Ask the DJ
+     to check it.
    - Notes from the DJ: their answers, short and close to their own words.
    - Overview: what the mix is about, its shape across the set, and a short
      version in a few sentences.
