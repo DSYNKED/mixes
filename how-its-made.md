@@ -43,8 +43,8 @@ its description and the track list in order.
 2. Research every track: lyrics, credits, and anything published about it.
    Summarise lyrics in your own words. Quote only short phrases, never whole
    lines or verses.
-   While you're there, note what each artist is known for, and pick the two to
-   four genres that best describe the whole mix.
+   While you're there, note what each artist is known for, and pick up to
+   three genres that best describe the whole mix.
 
 3. Read the order. Look at how each track hands over to the next, how each
    section builds into the next, and how the mix opens and closes. Not every

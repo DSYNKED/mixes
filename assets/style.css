@@ -28,6 +28,15 @@ main,
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* Links in running text get a soft underline, so they read as links on touch screens too */
+main p a, main li a {
+  text-decoration: underline;
+  text-decoration-color: rgba(157, 140, 255, 0.5);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+main p a:hover, main li a:hover { text-decoration-color: currentColor; }
+main .mix-list a { text-decoration: none; } /* the whole card is the link */
 
 /* Landing page banner and avatar */
 .banner {
@@ -114,15 +123,16 @@ main > .player-block { margin: 2.5rem 0; }
 p, li { color: var(--text); }
 strong { color: #fff; font-weight: 650; }
 em { color: #fff; }
+a em, a strong { color: inherit; } /* keep the link colour on italic and bold links */
 hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
 ul, ol { padding-left: 1.3rem; }
 li { margin: 0.35rem 0; }
 
 /* Genre line, and the energy shape (one bar per tenth of the mix, left to right) */
 .genre {
-  margin: 0 0 0.3rem;
+  margin: 0.15rem 0 0.35rem;
   color: var(--accent);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   line-height: 1.5;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -208,7 +218,7 @@ body { overflow-x: hidden; }
 
 @media (max-width: 560px) {
   .mix-hero { flex-direction: column; align-items: flex-start; }
-  .cover { width: 100%; max-width: 300px; height: auto; aspect-ratio: 1 / 1; }
+  .cover { width: 100%; max-width: 300px; height: auto; aspect-ratio: 1 / 1; align-self: center; }
 }
 .mix-list a { font-weight: 600; font-size: 1.1rem; }
 .mix-list span { display: block; color: var(--muted); font-size: 0.9rem; }

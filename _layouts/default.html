@@ -97,8 +97,8 @@
       <div class="mix-hero">
         {% if cover_url %}<img class="cover" src="{{ cover_url }}" alt="Cover art for {{ page.title }}">{% endif %}
         <div class="mix-title">
-          {% if page.genre %}<p class="genre">{{ page.genre }}</p>{% endif %}
           <h1>{{ page.title }}</h1>
+          {% if page.genre %}<p class="genre">{{ page.genre }}</p>{% endif %}
           {% if page.subtitle %}<p class="subtitle">{{ subtitle }}</p>{% endif %}
           {% if page.energy %}<div class="energy"><div class="energy-bars" aria-hidden="true">{% assign levels = page.energy | split: " " %}{% for l in levels %}<i style="height: {{ l }}0%"></i>{% endfor %}</div>Energy ~ {{ page.energy_note }}</div>{% endif %}
         </div>

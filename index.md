@@ -17,8 +17,8 @@ Fair warning: the words are gentle, the drops are not. Check your volume.
 {% for mix in mixes %}
   <li>
     <div class="mix-text">
-      {% if mix.genre %}<p class="genre">{{ mix.genre }}</p>{% endif %}
       <a href="{{ mix.url | remove: '.html' | relative_url }}">{{ mix.title }}</a>
+      {% if mix.genre %}<p class="genre">{{ mix.genre }}</p>{% endif %}
       {% if mix.tagline %}<span>{{ mix.tagline }}</span>{% endif %}
       {% if mix.energy %}<div class="energy"><div class="energy-bars" aria-hidden="true">{% assign levels = mix.energy | split: " " %}{% for l in levels %}<i style="height: {{ l }}0%"></i>{% endfor %}</div>Energy ~ {{ mix.energy_note }}</div>{% endif %}
     </div>

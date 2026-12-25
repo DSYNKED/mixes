@@ -6,7 +6,7 @@ description: A track-by-track breakdown of DSYNK's mix Would You Ever?
 mixcloud: DSYNK/would-you-ever
 soundcloud: dsynk/would-you-ever
 date: 2025-10-09
-genre: Dubstep Mix ~ Drumstep, Colour Bass, Riddim
+genre: Dubstep, Drumstep, Riddim
 energy: 6 6 4 6 6 8 6 7 7 6
 energy_note: soft heart, heavy drops
 cover: cover.jpg
