@@ -37,9 +37,10 @@
   <meta name="twitter:card" content="{{ og_card }}">
 </head>
 <body>
-  {% comment %} Landing page: full-width banner instead of the small header link. Images live in assets/images/site/. {% endcomment %}
+  {% comment %} Landing page: full-width banner with the logo as a neon sign, instead of the small header link. Images live in assets/images/site/. {% endcomment %}
   {% if page.banner %}
-  <div class="banner"><img src="{{ '/assets/images/site/' | append: page.banner | relative_url }}" alt=""></div>
+  <div class="scene" aria-hidden="true"><i class="haze"></i><i class="rain"></i><i class="rain near"></i><i class="floor"></i></div>
+  <div class="banner"><img src="{{ '/assets/images/site/' | append: page.banner | relative_url }}" alt=""><div class="logo"><img src="{{ '/assets/images/site/logo.png' | relative_url }}" alt="DSYNK"><span class="logo-rows" aria-hidden="true">{% for i in (0..35) %}<i style="--i:{{ i }}"></i>{% endfor %}</span></div></div>
   {% else %}
   <header class="site-header">
     <a href="{{ '/' | relative_url }}"><span aria-hidden="true">&larr;</span> {{ site.title }}</a>
@@ -47,7 +48,6 @@
   {% endif %}
 
   <main>
-    {% if page.avatar %}<img class="avatar" src="{{ '/assets/images/site/' | append: page.avatar | relative_url }}" alt="DSYNK">{% endif %}
     {% if page.youtube or page.soundcloud or page.mixcloud %}
     {% comment %}
       The player block is built once, shown under the title, and also dropped in
@@ -95,7 +95,7 @@
     {% if page.cover %}{% assign slug = page.name | remove: '.md' %}{% assign cover_url = '/assets/images/' | append: slug | append: '/' | append: page.cover | relative_url %}{% endif %}
     <section class="mix-head"{% if cover_url %} style="--cover: url('{{ cover_url }}')"{% endif %}>
       <div class="mix-hero">
-        {% if cover_url %}<img class="cover" src="{{ cover_url }}" alt="Cover art for {{ page.title }}">{% endif %}
+        {% if cover_url %}<div class="cover"><img src="{{ cover_url }}" alt="Cover art for {{ page.title }}"></div>{% endif %}
         <div class="mix-title">
           <h1>{{ page.title }}</h1>
           {% if page.genre %}<p class="genre">{{ page.genre }}</p>{% endif %}
@@ -103,6 +103,7 @@
           {% if page.energy %}<div class="energy"><div class="energy-bars" aria-hidden="true">{% assign levels = page.energy | split: " " %}{% for l in levels %}<i style="height: {{ l }}0%"></i>{% endfor %}</div>Energy ~ {{ page.energy_note }}</div>{% endif %}
         </div>
       </div>
+      <p class="what"><strong>What am I reading?</strong> The story behind this mix, track by track, written by an AI that interviewed the DJ who made it. <a target="_blank" rel="noopener" href="{{ '/' | relative_url }}">New here? Start with this</a>.</p>
       {{ player }}
     </section>
     {{ body }}
@@ -115,7 +116,7 @@
     {% comment %} Line 1: Home (not on the landing page) and Back to top (#top needs no matching id). Line 2: How it's made (not on its own page). {% endcomment %}
     {% assign is_home = false %}{% if page.url == '/' or page.url == '/index.html' %}{% assign is_home = true %}{% endif %}
     <p class="footer-nav">{% unless is_home %}<a href="{{ '/' | relative_url }}">Home</a> · {% endunless %}<a href="#top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
-    {% unless page.url contains 'how-its-made' %}<p class="footer-nav"><a href="{{ '/how-its-made' | relative_url }}">How these breakdowns are made</a></p>{% endunless %}
+    {% unless page.url contains 'how-its-made' %}<p class="footer-nav"><a href="{{ '/how-its-made' | relative_url }}">How These Breakdowns Are Made</a></p>{% endunless %}
     <p class="profiles">
       {% for p in site.profiles %}<a target="_blank" rel="noopener" href="{{ p.url }}">{{ p.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}
     </p>

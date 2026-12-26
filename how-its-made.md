@@ -1,8 +1,8 @@
 ---
-title: How these breakdowns are made
+title: How These Breakdowns Are Made
 ---
 
-# How these breakdowns are made
+# How These Breakdowns Are Made
 
 Each breakdown is written by an AI, working a bit like an interviewer. It starts from the mix's track list, reads the lyrics and whatever has been published about each song, and asks the DJ questions along the way. The DJ's answers fill in what no lyrics site would tell you, and they show up in the breakdown as notes and hints.
 

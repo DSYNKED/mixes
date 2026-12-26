@@ -38,41 +38,157 @@ main p a, main li a {
 main p a:hover, main li a:hover { text-decoration-color: currentColor; }
 main .mix-list a { text-decoration: none; } /* the whole card is the link */
 
-/* Landing page banner and avatar */
+/* The scene behind the landing page: a neon street at night. Haze at the back, then rain, then a grid floor.
+   Decoration only: it stays put behind the page and moves at its own pace. Never tie it to the scroll: iPhones scroll first and
+   update the effects a moment later, so anything this big flickers.
+   It reaches 120px past the screen at both ends, to show behind an iPhone's camera and toolbar. Its height is in vh, and it hangs
+   from the top: vh stays the same when the toolbar changes size, while "bottom: 0" would move the floor up and down */
+.scene { position: fixed; z-index: -1; top: -120px; left: 0; width: 100%; height: calc(100vh + 240px); overflow: hidden; pointer-events: none; }
+.scene i, .scene i::before { position: absolute; left: 0; width: 100%; }
+.scene i::before { content: ""; }
+.haze {
+  top: 0;
+  height: 100%;
+  background:
+    radial-gradient(ellipse 80% 40% at 5% 22%, rgba(130, 70, 255, 0.30), transparent),
+    radial-gradient(ellipse 75% 38% at 98% 48%, rgba(255, 60, 220, 0.20), transparent),
+    radial-gradient(ellipse 80% 36% at 4% 74%, rgba(40, 170, 255, 0.18), transparent),
+    radial-gradient(ellipse 80% 34% at 92% 92%, rgba(130, 70, 255, 0.28), transparent);
+}
+.rain { top: 0; height: 100%; }
+.rain::before { top: -600px; bottom: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='600'%3E%3Cdefs%3E%3ClinearGradient id='p' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%239d8cff' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%239d8cff'/%3E%3C/linearGradient%3E%3ClinearGradient id='m' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%23ff5cf0' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23ff5cf0'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%235ce6ff' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%235ce6ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='11' y='405' width='1' height='55' fill='url(%23c)' opacity='0.40'/%3E%3Crect x='37' y='296' width='1' height='44' fill='url(%23p)' opacity='0.43'/%3E%3Crect x='79' y='176' width='1' height='74' fill='url(%23p)' opacity='0.44'/%3E%3Crect x='125' y='266' width='1' height='41' fill='url(%23m)' opacity='0.42'/%3E%3Crect x='144' y='381' width='1' height='59' fill='url(%23p)' opacity='0.65'/%3E%3Crect x='187' y='518' width='1' height='61' fill='url(%23p)' opacity='0.41'/%3E%3Crect x='210' y='307' width='1' height='70' fill='url(%23p)' opacity='0.67'/%3E%3Crect x='255' y='319' width='1' height='76' fill='url(%23c)' opacity='0.42'/%3E%3Crect x='285' y='441' width='1' height='67' fill='url(%23c)' opacity='0.41'/%3E%3C/svg%3E"); opacity: 0.55; }
+.rain.near::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='600'%3E%3Cdefs%3E%3ClinearGradient id='p' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%239d8cff' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%239d8cff'/%3E%3C/linearGradient%3E%3ClinearGradient id='m' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%23ff5cf0' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23ff5cf0'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%235ce6ff' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%235ce6ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='25' y='408' width='1.5' height='149' fill='url(%23p)' opacity='0.48'/%3E%3Crect x='134' y='143' width='1.5' height='169' fill='url(%23c)' opacity='0.64'/%3E%3Crect x='223' y='74' width='1.5' height='170' fill='url(%23p)' opacity='0.47'/%3E%3Crect x='303' y='225' width='1.5' height='135' fill='url(%23m)' opacity='0.51'/%3E%3Crect x='394' y='164' width='1.5' height='165' fill='url(%23c)' opacity='0.52'/%3E%3C/svg%3E"); opacity: 0.7; }
+.floor {
+  bottom: 0;
+  height: calc(42vh + 120px);
+  overflow: hidden;
+  perspective: 300px;
+  perspective-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(transparent 5%, #000);
+  mask-image: linear-gradient(transparent 5%, #000);
+}
+.scene .floor::before {
+  bottom: 0;
+  left: -100%;
+  width: 300%;
+  height: 1000px;
+  transform-origin: 50% 100%;
+  transform: rotateX(75deg);
+  background:
+    linear-gradient(rgba(255, 92, 240, 0.36) 2px, transparent 2px) 50% 0 / 60px 60px,
+    linear-gradient(90deg, rgba(120, 100, 255, 0.45) 2px, transparent 2px) 50% 0 / 60px 60px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rain::before { animation: fall 9s linear infinite; }
+  .rain.near::before { animation-duration: 4s; }
+  .scene .floor::before { animation: drive 3s linear infinite; }
+}
+@keyframes fall { to { transform: translateY(600px); } }
+@keyframes drive { from { transform: rotateX(75deg); } to { transform: rotateX(75deg) translateY(60px); } } /* one square, so it repeats without a seam */
+
+/* Landing page banner, with the logo as a neon sign */
 .banner {
   position: relative;
-  height: clamp(170px, 26vw, 340px);
-  overflow: hidden;
+  height: 260px;
+  height: clamp(230px, 34vw, 400px);
+  margin-bottom: 2.5rem; /* room for the glow of the sign */
 }
-.banner img {
+.banner > img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 55%;
+  -webkit-mask-image: linear-gradient(transparent, #000 4rem, #000 45%, transparent 99%); /* no hard edge at either end */
+  mask-image: linear-gradient(transparent, #000 4rem, #000 45%, transparent 99%);
 }
-.banner::after {
-  content: "";
+/* The sign stands on the banner's bottom edge. Centred with margins, not a transform: sharing one with an animation made the sign jump on iPhones */
+.logo {
   position: absolute;
+  z-index: 1;
   left: 0;
   right: 0;
-  bottom: -1px; /* overlap the edge: the height can be a fraction of a pixel, which left a thin unfaded line on phones */
-  height: 55%;
-  background: linear-gradient(to bottom, transparent, var(--bg) 97%);
+  bottom: 0;
+  width: 88%;
+  max-width: 860px;
+  margin: 0 auto;
+  filter: drop-shadow(0 0 22px rgba(130, 70, 255, 0.75)) drop-shadow(0 6px 18px rgba(0, 0, 0, 0.8));
 }
-.avatar {
-  position: relative;
-  display: block;
-  width: 128px;
-  height: 128px;
-  margin-top: -72px;
-  border-radius: 50%;
-  border: 4px solid var(--bg);
-  object-fit: cover;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+.logo img { display: block; width: 100%; height: auto; aspect-ratio: 1690 / 396; } /* the picture is 1690x300: stretched about a third taller on purpose */
+.banner ~ main > h1:first-of-type { text-align: center; font-size: 2.2rem; font-size: clamp(2rem, 10vw, 3.4rem); }
+.banner ~ main > .subtitle { text-align: center; }
+
+/* A faulty sign: small, frequent flickers, and bursts of slices slipping sideways, one layer in the sign's own colours and one shifted. All three run at different speeds, so it never looks like a loop. Only slices move, never the whole sign. Kept shallow and under three dips a second. */
+.logo::before, .logo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("images/site/logo.png") center / 100% 100% no-repeat;
+  opacity: 0;
 }
-@media (max-width: 560px) {
-  .avatar { width: 100px; height: 100px; margin-top: -56px; }
+@media (prefers-reduced-motion: no-preference) {
+  .logo img, .logo-rows { animation: flicker 3.7s linear infinite; }
+  .logo::before { animation: glitch 4.3s steps(1) infinite; }
+  .logo::after { filter: hue-rotate(-70deg) brightness(1.5); /* towards cyan: the other way turns red, which is harsh when it flashes */ animation: glitch 3.1s steps(1) -1.7s infinite reverse; }
+}
+/* The sign ripples while the banner scrolls away: 36 thin rows of the logo, each a little behind the row above, so a wave runs down the letters. Flat at the top of the page. Browsers that can't do it keep the plain picture */
+.logo-rows { display: none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .banner { view-timeline-name: --banner; }
+    .logo img { clip-path: inset(100%); } /* the rows take over, but screen readers still find the picture */
+    .logo-rows { display: block; }
+    .logo-rows, .logo-rows i {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .logo-rows i {
+      --top: calc(var(--i) * 100% / 36);
+      background: url("images/site/logo.png") center / 100% 100% no-repeat;
+      clip-path: inset(calc(var(--top) - 0.5px) 0 calc(100% - 100% / 36 - var(--top)) 0); /* half a pixel of overlap, so no gaps show */
+      animation: ripple 1ms ease-in-out both;
+      animation-timeline: --banner;
+      animation-range: exit calc(var(--i) * 0.7%) exit calc(75% + var(--i) * 0.7%);
+    }
+  }
+}
+@keyframes ripple {
+  0%, 100% { transform: none; }
+  15% { transform: translateX(2%); }
+  38% { transform: translateX(-3%); }
+  62% { transform: translateX(3%); }
+  85% { transform: translateX(-2%); }
+}
+@keyframes shine-once { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes rock-once {
+  0% { transform: perspective(900px) rotate3d(1, -1, 0, 0deg); }
+  40% { transform: perspective(900px) rotate3d(1, -1, 0, 12.8deg); }
+  100% { transform: perspective(900px) rotate3d(1, -1, 0, -12.8deg); }
+}
+@keyframes flicker {
+  0%, 9%, 14%, 38%, 42%, 61%, 66%, 74%, 79%, 100% { opacity: 1; }
+  11% { opacity: 0.78; }
+  40% { opacity: 0.88; }
+  63% { opacity: 0.7; }
+  76% { opacity: 0.85; }
+}
+@keyframes glitch {
+  0%, 16%, 48%, 57%, 78%, 86%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
+  10% { opacity: 1; transform: translateX(1.6%); clip-path: inset(55% 0 30% 0); }
+  12% { opacity: 1; transform: translateX(-2.2%); clip-path: inset(20% 0 68% 0); }
+  14% { opacity: 1; transform: translateX(0.9%); clip-path: inset(72% 0 12% 0); }
+  50% { opacity: 1; transform: translateX(-1.4%); clip-path: inset(38% 0 48% 0); }
+  52% { opacity: 1; transform: translateX(2.8%); clip-path: inset(8% 0 82% 0); }
+  55% { opacity: 1; transform: translateX(-0.8%); clip-path: inset(62% 0 18% 0); }
+  80% { opacity: 1; transform: translateX(-2.6%); clip-path: inset(14% 0 74% 0); }
+  82% { opacity: 1; transform: translateX(1.8%); clip-path: inset(46% 0 32% 0); }
+  84% { opacity: 1; transform: translateX(-1.2%); clip-path: inset(80% 0 6% 0); }
 }
 
 /* Header and footer */
@@ -89,7 +205,8 @@ main .mix-list a { text-decoration: none; } /* the whole card is the link */
   margin-top: 4rem;
   padding-top: 1.5rem;
   padding-bottom: 3rem;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--accent);
+  border-image: linear-gradient(90deg, transparent, #9d8cff 25%, #ff5cf0 50%, #5ce6ff 75%, transparent) 1; /* neon, fading out at both ends */
   color: var(--muted);
   font-size: 0.9rem;
   text-align: center;
@@ -105,6 +222,8 @@ h3 { font-size: 1.1rem; margin-top: 2.2rem; }
 
 /* Mix header */
 .mix-head { margin-bottom: 2.5rem; }
+.what { color: var(--muted); font-size: 0.95rem; }
+.what strong { color: var(--text); }
 .subtitle { color: var(--muted); margin: 0 0 1.5rem; }
 .listen { color: var(--muted); font-size: 0.95rem; }
 main > .player-block { margin: 2.5rem 0; }
@@ -116,8 +235,8 @@ main > .player-block { margin: 2.5rem 0; }
   border-radius: 10px;
   background: var(--surface);
 }
-.player.video { position: relative; aspect-ratio: 16 / 9; }
-.player.video iframe { height: 100%; }
+.player.video { position: relative; height: 0; padding-top: 56.25%; } /* 16:9, works in every browser */
+.player.video iframe { position: absolute; top: 0; left: 0; height: 100%; }
 
 /* Body copy */
 p, li { color: var(--text); }
@@ -154,30 +273,149 @@ li { margin: 0.35rem 0; }
   flex-shrink: 0;
 }
 .energy-bars i { width: 4px; border-radius: 1px; background: var(--accent); }
+/* A barely there bounce: each bar dips by the same small amount, at its own speed */
+.energy-bars i { transform-origin: bottom; }
+@media (prefers-reduced-motion: no-preference) {
+  .energy-bars i { animation: bounce 2.3s ease-in-out infinite alternate; }
+  .energy-bars i:nth-child(5n + 2) { animation-duration: 3.1s; animation-delay: -0.9s; }
+  .energy-bars i:nth-child(5n + 3) { animation-duration: 1.8s; animation-delay: -0.4s; }
+  .energy-bars i:nth-child(5n + 4) { animation-duration: 3.8s; animation-delay: -1.6s; }
+  .energy-bars i:nth-child(5n) { animation-duration: 2.6s; animation-delay: -1.2s; }
+}
+@keyframes bounce { from { transform: scaleY(1); } to { transform: scaleY(0.93); } }
 
 /* Mix list on the home page */
 .mix-list { list-style: none; padding: 0; }
+/* Card: text and energy on the left, cover on the right. On phones the energy line gets its own row underneath */
 .mix-list li {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.2rem;
   margin: 0.8rem 0;
   background: var(--surface);
   border-radius: 10px;
 }
 /* The whole card is clickable: the title link stretches over it */
 .mix-list li { position: relative; transition: background 0.15s; }
-.mix-list li:hover { background: #1f1f26; }
-.mix-list a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
-.mix-list .mix-text { flex: 1; min-width: 0; }
+/* Not on iPhones and iPads (the only ones with touch-callout), where the colour sticks to a card you touch while scrolling.
+   Do not use "hover: hover" here: some PCs with a mouse report touch only */
+@supports not (-webkit-touch-callout: none) {
+  .mix-list li:hover { background: #1f1f26; }
+  .mix-list li:hover::before { opacity: 1; }
+}
+/* A neon edge means "you can click this": soft on every card, bright under the mouse */
+.mix-list li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(190, 120, 255, 0.9), 0 0 26px rgba(150, 70, 255, 0.55);
+  opacity: 0.35;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.mix-list .go { grid-column: 1; grid-row: 3; margin: 0.1rem 0 0; color: var(--accent); font-size: 0.9rem; font-weight: 600; }
+.mix-list a { -webkit-tap-highlight-color: transparent; }
+.mix-list a::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; border-radius: 10px; }
+.mix-list .mix-text { grid-column: 1; grid-row: 1; align-self: end; min-width: 0; }
+.mix-list .energy { grid-column: 1; grid-row: 2; align-self: start; }
+/* The cover is as tall as the text beside it, so the gap around it is even */
+.mix-cover, .soon-cover {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: start;
+  box-sizing: border-box;
+  width: 142px;
+  height: 142px;
+}
+@media (max-width: 500px) {
+  .mix-list .mix-text { align-self: center; }
+  .mix-cover, .soon-cover { /* smallest, share of the screen width, biggest */
+    grid-row: 1;
+    width: 110px;
+    height: 110px;
+    width: clamp(88px, 28vw, 120px);
+    height: clamp(88px, 28vw, 120px);
+  }
+  .mix-list .energy { grid-column: 1 / -1; padding-bottom: 0.4rem; }
+}
+/* Tiny phones: the text wraps around the cover and carries on underneath it */
+@media (max-width: 360px) {
+  .mix-list li { display: block; }
+  .mix-cover, .soon-cover { float: right; margin: 0 0 0.4rem 0.8rem; }
+  .mix-list .energy { clear: both; }
+}
 .mix-list img {
-  width: 84px;
-  height: 84px;
-  flex-shrink: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   border-radius: 8px;
 }
+
+/* As the page scrolls, each cover gently rocks and a soft sheen slides across it. Styling only: browsers without scroll
+   animations just show the cover. Only transforms move (never background-position), so phones slide it smoothly without redrawing */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .mix-cover, .soon-cover {
+      overflow: clip; /* not "hidden": that would stop the sheen following the page scroll */
+      border-radius: 8px;
+      animation: rock 1ms ease-in-out both;
+      animation-timeline: view();
+    }
+    .mix-cover::after, .soon-cover::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 500%;
+      height: 100%;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 8%, rgba(255, 120, 255, 0.035) 29%, rgba(255, 255, 255, 0.09) 50%, rgba(120, 240, 255, 0.035) 71%, transparent 92%) 0 0 / 40% 100%;
+      animation: shine 1ms linear both;
+      animation-timeline: view();
+    }
+  }
+}
+/* Two passes of the sheen between entering and leaving the screen, and two rocks to match, corner to corner: the cover faces you as the light crosses its middle */
+@keyframes shine { from { transform: translateX(-80%); } to { transform: translateX(0); } }
+@keyframes rock {
+  0%, 50%, 100% { transform: perspective(400px) rotate3d(1, -1, 0, -12.8deg); }
+  25%, 75% { transform: perspective(400px) rotate3d(1, -1, 0, 12.8deg); }
+}
+
+/* "Coming soon" card: an empty slot with a dashed neon edge, last in the list. Leads to the page with all the profiles */
+.mix-list .soon, .mix-list .soon:hover {
+  background: rgba(157, 140, 255, 0.04);
+  border: 1px dashed rgba(157, 140, 255, 0.45);
+}
+.soon a { text-shadow: 0 0 14px rgba(130, 70, 255, 0.9); }
+.soon .genre { opacity: 0.7; }
+.soon-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed rgba(157, 140, 255, 0.45);
+  border-radius: 8px;
+  color: var(--accent);
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: -2px -1px 0 #f0f, 2px 1px 0 #00e5ff, 0 0 18px rgba(130, 70, 255, 0.9);
+}
+.soon .energy-bars i { opacity: 0.6; transform-origin: bottom; }
+@media (prefers-reduced-motion: no-preference) {
+  .soon-cover b { animation: flicker 4.3s linear infinite; } /* only the "?", so the sheen stays steady */
+  .soon .energy-bars i { animation: guess 2.6s ease-in-out infinite alternate; }
+  .soon .energy-bars i:nth-child(3n) { animation-duration: 1.9s; }
+  .soon .energy-bars i:nth-child(3n + 1) { animation-duration: 3.3s; }
+}
+@keyframes guess { from { transform: scaleY(1); } to { transform: scaleY(0.35); } }
 
 /* Breakdown header: cover beside the title, with a soft blurred glow of the cover behind */
 body { overflow-x: hidden; }
@@ -207,13 +445,39 @@ body { overflow-x: hidden; }
 .mix-title h1 { margin-top: 0; }
 .mix-title .subtitle { margin-bottom: 0; }
 .cover {
-  display: block;
+  position: relative;
   width: 200px;
   height: 200px;
   flex-shrink: 0;
-  object-fit: cover;
   border-radius: 10px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+.cover img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+/* Like the sign on the landing page: flat at the top of the page, then it rocks and catches the light as the page scrolls */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cover { overflow: clip; }
+    .cover, .cover::after {
+      animation: rock-once 1ms ease-in-out both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 285px; /* until the cover has left the screen */
+    }
+    .cover::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 10%, rgba(255, 120, 255, 0.035) 30%, rgba(255, 255, 255, 0.09) 50%, rgba(120, 240, 255, 0.035) 70%, transparent 90%);
+      animation-name: shine-once;
+      animation-timing-function: linear;
+    }
+    @media (max-width: 560px) {
+      .cover, .cover::after { animation-range: 0px 380px; } /* bigger here, above the title */
+    }
+  }
 }
 
 @media (max-width: 560px) {

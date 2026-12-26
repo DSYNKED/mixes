@@ -6,7 +6,7 @@ description: A track-by-track breakdown of DSYNK's mix Would You Never (Extended
 mixcloud: DSYNK/would-you-never-extended
 soundcloud: dsynk/would-you-never-extended
 date: 2026-12-20
-genre: Dubstep, Midtempo, Tearout
+genre: Dubstep, Drum & Bass, Tearout
 energy: 6 5 4 6 7 8 8 9 7 8
 energy_note: it hurts, then it hits
 cover: cover.jpg
